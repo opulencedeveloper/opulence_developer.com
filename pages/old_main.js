@@ -12,7 +12,7 @@ import SkillSet from "@/components/home/SkillSet";
 
 const commonStyle = "absolute w-[200px] h-[200px] flex items-center justify-center text-[20px]"
 
-
+ 
 export default function Home() {
 const router = useRouter();
   return (
