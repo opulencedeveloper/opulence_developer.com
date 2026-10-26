@@ -5,16 +5,8 @@ import { ScrollTrigger } from "gsap/all";
 import { gsap } from "gsap";
 import { motion } from "framer-motion";
 import Heading from "../UI/Heading";
-import emailjs from "@emailjs/browser";
-import handleWhatsAppClick from "@/helpers/whatsapp";
+import { sendMessageHandler } from "@/helpers/whatsapp";
 import { toast } from "sonner";
-
-const sendMessageHandler = () => {
-  handleWhatsAppClick(
-    "Hello! 👋 I just visited your website and I'm truly inspired by your work. I'd love to connect and potentially discuss collaboration opportunities. Looking forward to chatting with you further! 🚀",
-    "++2349037865253"
-  );
-};
 
 export default function Contact({ forwardedRef }) {
   const [time, setTime] = useState("");
@@ -39,43 +31,32 @@ export default function Contact({ forwardedRef }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-console.log("1")
-    if (!formRef.current) return;
-    
-console.log("2")
-    const serviceKey = "service_rkwrql8";
-    const emailTemplateId = "template_08fnxef";
-    const publicKey = "QDK-arcfAZ4PWrCUp";
+    if (loading) return;
 
-    if (!serviceKey || !emailTemplateId || !publicKey) {
-      console.error(
-        "EmailJS configuration missing: SERVICE_KEY, EMAIL_TEMPLATE_ID, or EMAIL_PUBLIC_KEY is not set."
-      );
-      return;
-    }
-    setLoading(true); 
+    setLoading(true);
     try {
-      await emailjs.sendForm(
-        serviceKey,
-        emailTemplateId,
-        formRef.current,
-        publicKey
-      );
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message }),
+      });
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(data.message || "Something went wrong!");
+      }
 
       toast.success(
         `Thanks ${name} for reaching out! 🙌 I've received your message and will get back to you shortly.`
       );
-      formRef.current.reset();
+      setName("");
+      setEmail("");
+      setMessage("");
     } catch (error) {
-      let errorMessage = "Something went wrong!";
-
-      if (error.code === "ERR_NETWORK") {
-        errorMessage = "Network error. Please check your internet connection.";
-      } else if (error.code === "ECONNABORTED") {
-        errorMessage = "Request timed out. Please try again.";
-      } else if (error?.response?.data?.description) {
-        errorMessage = error.response.data.description;
-      }
+      const errorMessage =
+        error instanceof TypeError
+          ? "Network error. Please check your internet connection."
+          : error.message || "Something went wrong!";
 
       toast.error(errorMessage);
       console.error("Failed to send email:", error);
