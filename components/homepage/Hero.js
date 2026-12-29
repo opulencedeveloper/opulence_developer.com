@@ -6,7 +6,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="hero relative flex w-full select-none flex-col items-center overflow-hidden pb-3 pt-20 md:pb-5 md:pt-24"
+      className="hero relative flex w-full select-none flex-col items-center overflow-hidden pb-3 pt-20 md:pb-5 md:pt-[8.5rem]"
       aria-label="Introduction"
     >
       <div className="z-10 flex w-full flex-1 flex-col items-center justify-center text-accent-300">

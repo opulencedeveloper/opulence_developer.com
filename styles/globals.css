@@ -248,13 +248,13 @@
 
 @media (min-width: 768px) {
   .hero {
-    --rest: 20.5rem;
+    --rest: 23rem;
   }
 }
 
 @media (min-width: 1536px) {
   .hero {
-    --rest: 24rem;
+    --rest: 26.5rem;
     --line: min(18rem, (100svh - var(--rest)) / 3);
   }
 
