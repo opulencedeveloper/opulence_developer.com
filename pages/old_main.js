@@ -10,7 +10,7 @@ import Portal from "@/components/UI/Portal";
 import Footer from "@/components/layouts/Footer";
 import SkillSet from "@/components/home/SkillSet";
 
-const commonStyle = "absolute w-[200px] h-[200px] flex items-center justify-center text-[20px]"
+const commonStyle = "absolute w-[200px]  h-[200px] flex items-center justify-center text-[20px]"
 
  
 export default function Home() {
