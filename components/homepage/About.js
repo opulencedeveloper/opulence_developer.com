@@ -15,8 +15,9 @@ export default function About() {
 
         <div className="mt-10 flex flex-col items-start gap-8 md:flex-row lg:gap-10">
           <div
-            {...motion({ scale: 0.8, rotateY: "-90deg", t: 1, ease: "soft", hover: "scale(1.05) rotateY(5deg)" })}
-            className="group top-28 overflow-hidden rounded-md md:sticky md:w-1/2"
+            data-h=""
+            style={{ "--h": "scale(1.05) rotateY(5deg)", "--ht": "1s var(--soft)" }}
+            className="photo group top-28 overflow-hidden rounded-md md:sticky md:w-1/2"
           >
             <Picture
               files={[founderSmall, founderLarge]}
@@ -54,6 +55,11 @@ export default function About() {
                     Watch on YouTube
                   </a>
                 </p>
+                <blockquote className="border-l-2 border-secondary-600/40 pl-5 md:pl-6">
+                  <p className="text-balance font-general text-[clamp(1.5rem,2.5vw,2.1rem)] font-medium leading-snug tracking-headings text-secondary-700 2xl:text-5xl 2xl:leading-snug">
+                    “God gives the logic, we write the code”
+                  </p>
+                </blockquote>
               </div>
             </div>
           </div>

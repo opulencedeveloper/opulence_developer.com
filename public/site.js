@@ -58,6 +58,41 @@
     }
   });
 
+  /* ---- Founder's picture: one gentle zoom, once all of it can be seen ---- */
+  const photo = document.querySelector(".photo");
+  if (photo) {
+    const picture = photo.querySelector("img");
+    const io = new IntersectionObserver(
+      ([e]) => {
+        // Below 1, the picture is taller than the window: most of it is enough.
+        const room = e.rootBounds.height / e.boundingClientRect.height;
+        if (e.intersectionRatio < (room >= 1 ? 0.99 : Math.min(0.7, room * 0.9))) return;
+        io.disconnect();
+        photo.classList.add("zoom");
+      },
+      {
+        rootMargin: `-${document.querySelector(".site-header").offsetHeight}px 0px 0px`,
+        threshold: [...Array(20).keys()].map((n) => n / 20).concat(0.99),
+      }
+    );
+    if (picture.complete) io.observe(photo);
+    else picture.addEventListener("load", () => io.observe(photo), { once: true });
+  }
+
+  /* ---- Scroll sign ---- */
+  const sign = document.querySelector(".scroll-sign");
+  if (sign) {
+    const fade = () => root.classList.toggle("scrolled", scrollY > 8);
+    addEventListener("scroll", fade, { passive: true });
+    fade();
+    sign.addEventListener("click", (e) => {
+      e.preventDefault();
+      const next = document.querySelector(sign.hash);
+      next.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
+      next.focus({ preventScroll: true });
+    });
+  }
+
   /* ---- Light and dark sections ---- */
   const section = Object.fromEntries(all("[data-section]").map((el) => [el.dataset.section, el]));
   if (section.role) {
