@@ -1,0 +1,164 @@
+/* Temporary fonts, shown only while the real ones download. Each is a font the
+   visitor already has (Arial, or Roboto on Android), resized to take the same
+   space as the real font at that weight, so the text does not move when the
+   real font arrives. The sizes were measured on this page's own text. */
+
+@font-face {
+  font-family: "general-arial";
+  src: local("Arial");
+  font-weight: 200 500;
+  size-adjust: 100%;
+  ascent-override: 101.00%;
+  descent-override: 24.00%;
+  line-gap-override: 10.00%;
+}
+
+@font-face {
+  font-family: "general-arial";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial");
+  font-weight: 600;
+  size-adjust: 98.8%;
+  ascent-override: 102.23%;
+  descent-override: 24.29%;
+  line-gap-override: 10.12%;
+}
+
+@font-face {
+  font-family: "general-arial";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial");
+  font-weight: 700;
+  size-adjust: 97.6%;
+  ascent-override: 103.48%;
+  descent-override: 24.59%;
+  line-gap-override: 10.25%;
+}
+
+@font-face {
+  font-family: "general-arial";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial");
+  font-weight: 800;
+  size-adjust: 104%;
+  ascent-override: 97.12%;
+  descent-override: 23.08%;
+  line-gap-override: 9.62%;
+}
+
+@font-face {
+  font-family: "general-roboto";
+  src: local("Roboto Medium"), local("Roboto-Medium"), local("Roboto");
+  font-weight: 200 500;
+  size-adjust: 105.7%;
+  ascent-override: 95.55%;
+  descent-override: 22.71%;
+  line-gap-override: 9.46%;
+}
+
+@font-face {
+  font-family: "general-roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto");
+  font-weight: 600;
+  size-adjust: 105.9%;
+  ascent-override: 95.37%;
+  descent-override: 22.66%;
+  line-gap-override: 9.44%;
+}
+
+@font-face {
+  font-family: "general-roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto");
+  font-weight: 700;
+  size-adjust: 110%;
+  ascent-override: 91.82%;
+  descent-override: 21.82%;
+  line-gap-override: 9.09%;
+}
+
+@font-face {
+  font-family: "general-roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto");
+  font-weight: 800;
+  size-adjust: 110.4%;
+  ascent-override: 91.49%;
+  descent-override: 21.74%;
+  line-gap-override: 9.06%;
+}
+
+@font-face {
+  font-family: "grotesk-arial";
+  src: local("Arial");
+  font-weight: 100 400;
+  size-adjust: 95.4%;
+  ascent-override: 91.19%;
+  descent-override: 29.35%;
+  line-gap-override: 9.43%;
+}
+
+@font-face {
+  font-family: "grotesk-arial";
+  src: local("Arial");
+  font-weight: 500;
+  size-adjust: 99.4%;
+  ascent-override: 87.53%;
+  descent-override: 28.17%;
+  line-gap-override: 9.05%;
+}
+
+@font-face {
+  font-family: "grotesk-arial";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial");
+  font-weight: 600;
+  size-adjust: 91.5%;
+  ascent-override: 95.08%;
+  descent-override: 30.60%;
+  line-gap-override: 9.84%;
+}
+
+@font-face {
+  font-family: "grotesk-arial";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial");
+  font-weight: 700 900;
+  size-adjust: 89.3%;
+  ascent-override: 97.42%;
+  descent-override: 31.35%;
+  line-gap-override: 10.08%;
+}
+
+@font-face {
+  font-family: "grotesk-roboto";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 100 400;
+  size-adjust: 95.8%;
+  ascent-override: 90.81%;
+  descent-override: 29.23%;
+  line-gap-override: 9.39%;
+}
+
+@font-face {
+  font-family: "grotesk-roboto";
+  src: local("Roboto Medium"), local("Roboto-Medium"), local("Roboto");
+  font-weight: 500;
+  size-adjust: 96.6%;
+  ascent-override: 90.06%;
+  descent-override: 28.99%;
+  line-gap-override: 9.32%;
+}
+
+@font-face {
+  font-family: "grotesk-roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto");
+  font-weight: 600;
+  size-adjust: 97%;
+  ascent-override: 89.69%;
+  descent-override: 28.87%;
+  line-gap-override: 9.28%;
+}
+
+@font-face {
+  font-family: "grotesk-roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto");
+  font-weight: 700 900;
+  size-adjust: 98.9%;
+  ascent-override: 87.97%;
+  descent-override: 28.31%;
+  line-gap-override: 9.10%;
+}

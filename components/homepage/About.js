@@ -17,13 +17,13 @@ export default function About() {
           <div
             data-h=""
             style={{ "--h": "scale(1.05) rotateY(5deg)", "--ht": "1s var(--soft)" }}
-            className="photo group top-28 overflow-hidden rounded-md md:sticky md:w-1/2"
+            className="photo group top-28 w-[90vw] max-w-full overflow-hidden rounded-md md:sticky md:w-1/2"
           >
             <Picture
               files={[founderSmall, founderLarge]}
               sizes="(min-width: 768px) 44vw, 90vw"
               alt={`${site.founder}, founder of ${site.name}`}
-              className="aspect-square h-auto w-full rounded-md object-cover object-center transition-transform duration-300 ease-in-out group-hover:scale-110 md:aspect-auto"
+              className="aspect-square h-auto w-full rounded-md object-cover object-center transition-transform duration-300 ease-in-out group-hover:scale-110 md:aspect-[918/1080]"
             />
             <div className="pointer-events-none absolute inset-0 rounded-md border-2 border-secondary-600 opacity-0 shadow-[0_0_30px_rgba(209,209,199,0.3)] transition-opacity duration-300 ease-in-out group-hover:opacity-30" />
           </div>
