@@ -7,7 +7,7 @@ export default function Footer() {
     <footer {...motion({ y: 50, t: 0.6 })} className="mt-14 px-5 pb-24 pt-4 text-body-4 md:pb-28 md:text-body-3">
       <Logo className="mb-6 h-[40px] md:h-[80px]" />
       <div className="flex items-end justify-between">
-        <div {...motion({ x: -30, t: 0.6, d: 0.2 })} className="flex flex-col justify-between md:w-[62.5vw] md:flex-row lg:w-[57.5vw]">
+        <div {...motion({ x: -30, t: 0.6, d: 0.2 })} className="flex flex-col justify-between md:w-[68vw] md:flex-row md:gap-6 lg:w-[57.5vw]">
           <div data-h="" style={{ "--h": "translateX(5px) scale(1.05)", "--ht": ".45s var(--s500)" }} className="flex space-x-1">
             <span>&copy;</span>
             <span data-year="">{new Date().getFullYear()}</span>
