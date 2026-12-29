@@ -42,8 +42,8 @@ export default function About() {
                   architecture with thoughtful design, delivering scalable solutions from concept to launch.
                 </p>
                 <p>
-                  <span className="font-semibold">Our founder.</span> {site.founder} is a fullstack software engineer
-                  and the founder of {site.name}. The projects on this page include work delivered before the company
+                  <span className="font-semibold">Our founder.</span> {site.founder} is a fullstack software engineer,
+                  an AI engineer and the founder of {site.name}. The projects on this page include work delivered before the company
                   was incorporated in November 2025.{" "}
                   <a
                     className="underline duration-300 ease-in-out hover:text-secondary-700"
