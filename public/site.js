@@ -219,6 +219,7 @@
     if (button.disabled) return;
     button.disabled = true;
     const data = Object.fromEntries(new FormData(form));
+    data.seconds = Math.round(performance.now() / 1000);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",

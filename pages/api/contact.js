@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { isRobot, looksLikeSpam } from "@/lib/spam";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const NAME_REGEX = /^\p{L}[\p{L}' -]*$/u;
@@ -63,6 +64,13 @@ export default async function handler(req, res) {
 
   if (LINK_REGEX.test(message)) {
     return res.status(400).json({ message: "Links are not allowed in the message." });
+  }
+
+  const trap = String(req.body?.leave_empty || "");
+  if (isRobot({ trap, seconds: req.body?.seconds }) || looksLikeSpam({ name, email, message })) {
+    return res.status(400).json({
+      message: "This message looks automated, so it was not sent. Please check your details, or contact us by email or WhatsApp.",
+    });
   }
 
   try {

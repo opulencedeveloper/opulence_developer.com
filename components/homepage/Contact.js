@@ -36,6 +36,10 @@ export default function Contact() {
                 <label htmlFor="message" className={label}>Your message</label>
               </div>
             </div>
+            {/* Trap for spam robots: hidden from people and screen readers. */}
+            <div className="hidden" aria-hidden="true">
+              <input type="text" name="leave_empty" tabIndex={-1} autoComplete="off" />
+            </div>
             <button
               type="submit"
               {...motion({ scale: 0.9, t: 0.5, d: 0.7, hover: "scale(1.05)", hoverT: ".2s ease" })}
