@@ -21,7 +21,7 @@ export default function Contact() {
             We are currently available for work. We are accepting new projects starting from today.
           </p>
 
-          <form {...motion({ y: 30, t: 0.6, d: 0.3 })} id="contact-form" action="/api/contact" method="POST" autoComplete="on" className="mt-10 font-grotesk">
+          <form {...motion({ y: 30, t: 0.6, d: 0.3 })} id="contact-form" action="/api/project-enquiry" method="POST" autoComplete="on" className="mt-10 font-grotesk">
             <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2">
               <div {...motion({ x: -20, t: 0.5, d: 0.4, hover: "translateX(5px) scale(1.02)" })} className="relative z-0">
                 <input required type="text" id="name" name="name" autoComplete="name" maxLength={100} className={input} placeholder=" " />

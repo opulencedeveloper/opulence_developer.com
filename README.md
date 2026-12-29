@@ -17,7 +17,7 @@ The company website at https://opulencedeveloper.com. One page, built with Next.
 - `public/site.js`: the only script visitors download (animations, themes, contact form)
 - `styles/globals.css`: styles and animations
 - `assets/`: images and fonts used on the page
-- `pages/api/contact.js`: sends the contact form by email
+- `pages/api/project-enquiry.js`: sends the contact form by email
 
 ## Settings for the contact form
 

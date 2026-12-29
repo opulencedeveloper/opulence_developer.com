@@ -221,7 +221,7 @@
     const data = Object.fromEntries(new FormData(form));
     data.seconds = Math.round(performance.now() / 1000);
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch("/api/project-enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
