@@ -13,6 +13,7 @@ The company website at https://opulencedeveloper.com. One page, built with Next.
 ## Where things are
 
 - `lib/site.js`: company facts, services, questions and answers, and the search data
+- `pages/llms.txt.js`: a plain-text summary of the company for AI assistants
 - `components/homepage/`: the sections of the page
 - `public/site.js`: the only script visitors download (animations, themes, contact form)
 - `styles/globals.css`: styles and animations

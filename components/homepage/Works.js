@@ -1,7 +1,11 @@
 import Projects from "../UI/Projects";
 import Heading from "../UI/Heading";
 import { motion } from "@/lib/motion";
+import { product } from "@/lib/site";
 
+import framecompile480 from "@/assets/img/framecompile-480.webp";
+import framecompile800 from "@/assets/img/framecompile-800.webp";
+import framecompile1280 from "@/assets/img/framecompile-1280.webp";
 import ebocabApp480 from "@/assets/img/ebocab-app-480.webp";
 import ebocabApp800 from "@/assets/img/ebocab-app-800.webp";
 import ebocabApp1280 from "@/assets/img/ebocab-app-1280.webp";
@@ -24,7 +28,18 @@ import ebocab480 from "@/assets/img/ebocab-480.webp";
 import ebocab800 from "@/assets/img/ebocab-800.webp";
 import ebocab1200 from "@/assets/img/ebocab-1200.webp";
 
-const projects = [
+export const projects = [
+  {
+    cell: "md:col-span-12",
+    vw: 90,
+    link: product.url,
+    files: [framecompile480, framecompile800, framecompile1280],
+    alt: "FrameCompile homepage: turn your Framer or WordPress site into clean Next.js code",
+    name: product.name,
+    type: "Our own product: Framer and WordPress to Next.js converter",
+    year: "2026",
+    tools: "Next.js • TypeScript • MongoDB",
+  },
   {
     cell: "md:col-span-12",
     vw: 90,
