@@ -118,14 +118,13 @@
 
       new IntersectionObserver(
         ([e]) => {
-          // Below 1, the picture is taller than the window: most of it is enough.
-          const room = e.rootBounds.height / e.boundingClientRect.height;
-          inView = e.intersectionRatio >= (room >= 1 ? 0.99 : Math.min(0.7, room * 0.9));
+          // Start at 45% visible, stop below 30%: no flicker in between.
+          inView = e.intersectionRatio >= (inView ? 0.3 : 0.45);
           update();
         },
         {
           rootMargin: `-${document.querySelector(".site-header").offsetHeight}px 0px 0px`,
-          threshold: [...Array(20).keys()].map((n) => n / 20).concat(0.99),
+          threshold: [0, 0.3, 0.45],
         }
       ).observe(photo);
       document.addEventListener("visibilitychange", update);
