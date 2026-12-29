@@ -1,48 +1,22 @@
 import ServiceUi from "../UI/ServiceUi";
 import Heading from "../UI/Heading";
+import { expertise, toolBox } from "@/lib/site";
 
-export default function Services({ forwardedRef }) {
-  const expertiseItems = [
-    "AI Application Development",
-    "Web Development",
-    "App. Development",
-    "Backend Dev."
-  ];
-
-  const toolBoxItems = [
-    "JavaScript",
-    "Typescript",
-    "Flutter",
-    "ReactJS",
-    "NextJS",
-    "NuxtJS",
-    "TailwindCSS",
-    "Node.js (ExpressJS)",
-    "MongoDB",
-    "PostgreSQL",
-    "Arduino"
-  ];
-
+export default function Services() {
   return (
-    <section ref={forwardedRef} id="services" className="my-[10%]" aria-label="services">
+    <section data-section="services" id="services" className="my-[10%] scroll-mt-16 md:scroll-mt-24" aria-label="Services">
       <Heading title="services" />
       <div className="space-y-14">
-        <article aria-labelledby="expertises-heading">
-          <ServiceUi
-            title="expertises."
-            description="I focus on all things, tech and web related. With each of my
-            services, my goal is to deliver an impactful and elevating
-            digital experience for everyone."
-            items={expertiseItems}
-          />
-        </article>
-        <article aria-labelledby="toolbox-heading">
-          <ServiceUi
-            title="digital tool box."
-            description="These are my go to tech stack to make any projects happen. I am always eager of learning more about my current stack, and new technologies that could expand my horizons."
-            items={toolBoxItems}
-          />
-        </article>
+        <ServiceUi
+          title="expertises."
+          description="We focus on all things tech and web related. With each of our services, our goal is to deliver an impactful and elevating digital experience for everyone."
+          items={expertise}
+        />
+        <ServiceUi
+          title="digital tool box."
+          description="This is our go-to tech stack for making projects happen. We are always eager to learn more about our current stack, and new technologies that could expand our horizons."
+          items={toolBox}
+        />
       </div>
     </section>
   );

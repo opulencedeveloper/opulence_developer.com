@@ -1,452 +1,85 @@
-"use client";
-import { Icon } from "@iconify/react";
-import { useEffect, useState, useRef } from "react";
-import { ScrollTrigger } from "gsap/all";
-import { gsap } from "gsap";
-import { motion } from "framer-motion";
 import Heading from "../UI/Heading";
-import { sendMessageHandler } from "@/helpers/whatsapp";
-import { toast } from "sonner";
+import Icon from "../UI/Icon";
+import { motion, spring } from "@/lib/motion";
+import { site } from "@/lib/site";
 
-export default function Contact({ forwardedRef }) {
-  const [time, setTime] = useState("");
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState(false);
-  const formRef = useRef(null);
+const input =
+  "peer block w-full appearance-none border-0 border-b border-accent-100 bg-transparent px-0 py-2.5 focus:border-b-2 focus:outline-none focus:ring-0";
+const label =
+  "absolute top-3 -z-10 origin-[0] -translate-y-6 scale-75 transform text-body-3 text-secondary-700 duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-6 peer-focus:scale-75 2xl:text-body-2";
 
-  const heading = useRef(null);
-  const body = useRef(null);
-  const contactSection = useRef(null);
-
-  // Handle Form Submit
-  // const handleSubmit = (e) => {
-  //   e.preventDefault();
-  //   const subject = encodeURIComponent("Reaching out From your Website");
-  //   const body = encodeURIComponent(`Hello I'm ${name}. ${message}`);
-  //   const mailtoLink = `mailto:opulencedeveloper@gmail.com?subject=${subject}&body=${body}`;
-  //   window.location.href = mailtoLink;
-  // };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (loading) return;
-
-    setLoading(true);
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
-      });
-      const data = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        throw new Error(data.message || "Something went wrong!");
-      }
-
-      toast.success(
-        `Thanks ${name} for reaching out! 🙌 I've received your message and will get back to you shortly.`
-      );
-      setName("");
-      setEmail("");
-      setMessage("");
-    } catch (error) {
-      const errorMessage =
-        error instanceof TypeError
-          ? "Network error. Please check your internet connection."
-          : error.message || "Something went wrong!";
-
-      toast.error(errorMessage);
-      console.error("Failed to send email:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    ScrollTrigger.create({
-      trigger: contactSection.current,
-      start: "180px bottom",
-
-      // markers: true,
-      animation: gsap
-        .timeline()
-        .to(
-          heading.current,
-          { opacity: 1, y: 0, ease: "power4.out", duration: 1.25 },
-          0
-        )
-        .to(
-          body.current,
-          { opacity: 1, y: 0, ease: "power4.out", duration: 1.25 },
-          0.2
-        ),
-
-      toggleActions: "play none none none",
-    });
-    ScrollTrigger.refresh();
-  }, [contactSection]);
-
-  useEffect(() => {
-    setTime(new Date().toLocaleTimeString());
-    setInterval(() => {
-      setTime(new Date().toLocaleTimeString());
-    }, 1000);
-  });
-
+export default function Contact() {
   return (
-    <section
-      ref={(el) => {
-        contactSection.current = el;
-        if (forwardedRef) {
-          if (typeof forwardedRef === 'function') {
-            forwardedRef(el);
-          } else {
-            forwardedRef.current = el;
-          }
-        }
-      }}
-      id="contact"
-      className="my-[10%] overflow-hidden"
-      aria-label="contact me"
-    >
+    <section data-section="contact" id="contact" className="my-[10%] scroll-mt-16 overflow-hidden md:scroll-mt-24" aria-label="Contact us">
       <Heading title="Contact" />
-      <div
-        ref={contactSection}
-        className="mt-10 flex flex-col gap-20 md:grid md:grid-cols-6 md:px-12"
-      >
+      <div data-g="bottom:180" className="mt-10 flex flex-col gap-20 md:grid md:grid-cols-6 md:px-12">
         <div className="col-span-4">
-          <h3
-            ref={heading}
-            className="max-w-lg translate-y-10 text-heading-3 font-semibold leading-tight opacity-0 2xl:max-w-3xl 2xl:text-7xl"
-          >
+          <h3 {...motion({ when: "g", y: 40, t: 1.25, ease: "p4o" })} className="max-w-lg text-heading-3 font-semibold leading-tight 2xl:max-w-3xl 2xl:text-7xl">
             Have an awesome idea? Let&apos;s bring it to life.
           </h3>
-          <p
-            ref={body}
-            className="mt-4 max-w-md translate-y-10 text-body-2 text-accent-100 opacity-0 2xl:max-w-2xl 2xl:text-4xl"
-          >
-            I am currently available for work. I am accepting new projects
-            starting from today.
+          <p {...motion({ when: "g", y: 40, t: 1.25, d: 0.2, ease: "p4o" })} className="mt-4 max-w-md text-body-2 text-accent-100 2xl:max-w-2xl 2xl:text-4xl">
+            We are currently available for work. We are accepting new projects starting from today.
           </p>
-          <motion.form
-          ref={formRef}
-            onSubmit={handleSubmit}
-            name="contact"
-            autoComplete="off"
-            // eslint-disable-next-line react/no-unknown-property
-            className="mt-10 font-grotesk"
-            method="POST"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-          >
-            <input type="hidden" name="form-name" value="contact" />
+
+          <form {...motion({ y: 30, t: 0.6, d: 0.3 })} id="contact-form" action="/api/contact" method="POST" autoComplete="on" className="mt-10 font-grotesk">
             <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2">
-              <motion.div 
-                className="relative z-0"
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.4, duration: 0.5 }}
-                whileHover={{ scale: 1.02, x: 5 }}
-              >
-                <input
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  required
-                  type="text"
-                  id="name"
-                  name="name"
-                  className="peer block w-full appearance-none border-0 border-b border-accent-100 bg-transparent px-0 py-2.5 focus:outline-none focus:ring-0"
-                  placeholder=" "
-                />
-                <label
-                  htmlFor="name"
-                  className="absolute top-3 -z-10 origin-[0] -translate-y-6 scale-75 transform text-body-3 text-secondary-600 duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-6 peer-focus:scale-75 2xl:text-body-2"
-                >
-                  Your name
-                </label>
-              </motion.div>
-              <motion.div 
-                className="relative z-0"
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.5, duration: 0.5 }}
-                whileHover={{ scale: 1.02, x: -5 }}
-              >
-                <input
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  type="text"
-                  name="email"
-                  id="email"
-                  className="peer block w-full appearance-none border-0 border-b border-accent-100 bg-transparent px-0 py-2.5 focus:outline-none focus:ring-0"
-                  placeholder=" "
-                />
-                <label
-                  htmlFor="email"
-                  className="absolute top-3 -z-10 origin-[0] -translate-y-6 scale-75 transform text-body-3 text-secondary-600 duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-6 peer-focus:scale-75 2xl:text-body-2"
-                >
-                  Your email
-                </label>
-              </motion.div>
-              <motion.div 
-                className="relative z-0 sm:col-span-2"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.6, duration: 0.5 }}
-                whileHover={{ scale: 1.01 }}
-              >
-                <textarea
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  required
-                  id="message"
-                  name="message"
-                  rows="5"
-                  className="peer block w-full appearance-none border-0 border-b border-accent-100 bg-transparent px-0 py-2.5 focus:outline-none focus:ring-0"
-                  placeholder=" "
-                ></textarea>
-                <label
-                  htmlFor="message"
-                  className="absolute top-3 -z-10 origin-[0] -translate-y-6 scale-75 transform text-body-3 text-secondary-600 duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-6 peer-focus:scale-75 2xl:text-body-2"
-                >
-                  Your message
-                </label>
-              </motion.div>
+              <div {...motion({ x: -20, t: 0.5, d: 0.4, hover: "translateX(5px) scale(1.02)" })} className="relative z-0">
+                <input required type="text" id="name" name="name" autoComplete="name" maxLength={100} className={input} placeholder=" " />
+                <label htmlFor="name" className={label}>Your name</label>
+              </div>
+              <div {...motion({ x: 20, t: 0.5, d: 0.5, hover: "translateX(-5px) scale(1.02)" })} className="relative z-0">
+                <input required type="email" id="email" name="email" autoComplete="email" maxLength={200} className={input} placeholder=" " />
+                <label htmlFor="email" className={label}>Your email</label>
+              </div>
+              <div {...motion({ y: 20, t: 0.5, d: 0.6, hover: "scale(1.01)" })} className="relative z-0 sm:col-span-2">
+                <textarea required id="message" name="message" rows="5" maxLength={5000} className={input} placeholder=" "></textarea>
+                <label htmlFor="message" className={label}>Your message</label>
+              </div>
             </div>
-         <motion.button
-  type="submit"
-  className="transition-all button group mt-10 border duration-200 hover:border-accent-400 hover:bg-transparent"
-  initial={{ opacity: 0, scale: 0.9 }}
-  whileInView={{ opacity: 1, scale: 1 }}
-  viewport={{ once: true }}
-  transition={{ delay: 0.7, duration: 0.5 }}
-  whileHover={{ scale: 1.05, boxShadow: "0 10px 30px rgba(209, 209, 199, 0.3)" }}
-  whileTap={{ scale: 0.95 }}
->
-  {loading ? (
-    <div className="spinner" />
-  ) : (
-    <span className="relative">
-      <span className="group-hover:text-accent-400">Send Message</span>
-    </span>
-  )}
-</motion.button>
-
-
-          </motion.form>
-        </div>
-        <motion.div 
-          className="col-span-2 grid grid-cols-1 gap-x-4 gap-y-8 text-accent-300 sm:grid-cols-2 sm:gap-y-0 md:grid-cols-1"
-          initial={{ opacity: 0, x: 50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3, duration: 0.6 }}
-        >
-          <motion.div 
-            className="space-y-3"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4, duration: 0.5 }}
-          >
-            <h4 className="text-body-1 2xl:text-4xl font-semibold">
-              Contact Details
-            </h4>
-            <div className="flex flex-col space-y-3 text-body-2 2xl:text-3xl">
-              <motion.a
-                href="mailto:hello@huyng.xyz"
-                className="group relative w-fit cursor-pointer"
-                target="_blank"
-                rel="noreferrer"
-                whileHover={{ x: 5, scale: 1.05 }}
-                transition={{ type: "spring", stiffness: 400 }}
-              >
-                <span>opulencedeveloper@gmail.com</span>
-                <motion.span 
-                  className="absolute bottom-0 left-0 h-[0.12em] rounded-full bg-secondary-600"
-                  initial={{ width: 0 }}
-                  whileHover={{ width: "100%" }}
-                  transition={{ duration: 0.3 }}
-                />
-              </motion.a>
-              <motion.button
-                onClick={sendMessageHandler}
-                className="group relative w-fit cursor-pointer shake-infinite"
-                whileHover={{ x: 5, scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                transition={{ type: "spring", stiffness: 400 }}
-              >
-                <span>Click to whatsapp us</span>
-                <motion.span 
-                  className="absolute bottom-0 left-0 h-[0.12em] rounded-full bg-secondary-600"
-                  initial={{ width: 0 }}
-                  whileHover={{ width: "100%" }}
-                  transition={{ duration: 0.3 }}
-                />
-              </motion.button>
-            </div>
-          </motion.div>
-          <motion.div 
-            className="space-y-3"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.5, duration: 0.5 }}
-          >
-            <h4 className="text-body-1 2xl:text-4xl font-semibold">
-              Digital Spaces
-            </h4>
-            <div className="space-y-3 text-body-2 2xl:text-3xl">
-              {/* <a
-                href="https://bento.me/huyng"
-                className="group flex items-center space-x-2"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Icon icon="simple-icons:bento" color="#666" />
-                <div className="relative">
-                  <span>Bento</span>
-                  <span className="absolute bottom-0 left-0 h-[0.10em] w-0 rounded-full bg-secondary-600 duration-300 ease-in-out group-hover:w-full"></span>
-                </div>
-              </a> */}
-              <motion.a
-                href="https://github.com/opulencedeveloper"
-                className="group flex items-center space-x-2"
-                target="_blank"
-                rel="noreferrer"
-                whileHover={{ x: 5, scale: 1.05 }}
-                transition={{ type: "spring", stiffness: 400 }}
-              >
-                <motion.div 
-                  whileHover={{ rotate: [0, -10, 10, -10, 0] }}
-                  transition={{ type: "keyframes", duration: 0.5, ease: "easeInOut" }}
-                >
-                  <Icon icon="mdi:github" color="#666" />
-                </motion.div>
-                <div className="relative">
-                  <span>Github</span>
-                  <motion.span 
-                    className="absolute bottom-0 left-0 h-[0.10em] rounded-full bg-secondary-600"
-                    initial={{ width: 0 }}
-                    whileHover={{ width: "100%" }}
-                    transition={{ duration: 0.3 }}
-                  />
-                </div>
-              </motion.a>
-              <motion.a
-                href="https://www.linkedin.com/in/opulencedeveloper"
-                className="group group flex w-fit items-center space-x-2"
-                target="_blank"
-                rel="noreferrer"
-                whileHover={{ x: 5, scale: 1.05 }}
-                transition={{ type: "spring", stiffness: 400 }}
-              >
-                <motion.div 
-                  whileHover={{ rotate: [0, -10, 10, -10, 0] }}
-                  transition={{ type: "keyframes", duration: 0.5, ease: "easeInOut" }}
-                >
-                  <Icon icon="mdi:linkedin" color="#666" />
-                </motion.div>
-                <div className="relative">
-                  <span>LinkedIn</span>
-                  <motion.span 
-                    className="absolute bottom-0 left-0 h-[0.12em] rounded-full bg-secondary-600"
-                    initial={{ width: 0 }}
-                    whileHover={{ width: "100%" }}
-                    transition={{ duration: 0.3 }}
-                  />
-                </div>
-              </motion.a>
-              <motion.a
-                href="https://twitter.com/KudosLucky"
-                className="group flex items-center space-x-2"
-                target="_blank"
-                rel="noreferrer"
-                whileHover={{ x: 5, scale: 1.05 }}
-                transition={{ type: "spring", stiffness: 400 }}
-              >
-                <motion.div 
-                  whileHover={{ rotate: [0, -10, 10, -10, 0] }}
-                  transition={{ type: "keyframes", duration: 0.5, ease: "easeInOut" }}
-                >
-                  <Icon icon="mdi:twitter" color="#666" />
-                </motion.div>
-                <div className="relative">
-                  <span>Twitter(X)</span>
-                  <motion.span 
-                    className="absolute bottom-0 left-0 h-[0.10em] rounded-full bg-secondary-600"
-                    initial={{ width: 0 }}
-                    whileHover={{ width: "100%" }}
-                    transition={{ duration: 0.3 }}
-                  />
-                </div>
-              </motion.a>
-              <motion.a
-                href="https://www.facebook.com/victor.opulence"
-                className="group flex items-center space-x-2"
-                target="_blank"
-                rel="noreferrer"
-                whileHover={{ x: 5, scale: 1.05 }}
-                transition={{ type: "spring", stiffness: 400 }}
-              >
-                <motion.div 
-                  whileHover={{ rotate: [0, -10, 10, -10, 0] }}
-                  transition={{ type: "keyframes", duration: 0.5, ease: "easeInOut" }}
-                >
-                  <Icon icon="mdi:facebook" color="#666" />
-                </motion.div>
-                <div className="relative">
-                  <span>Facebook</span>
-                  <motion.span 
-                    className="absolute bottom-0 left-0 h-[0.10em] rounded-full bg-secondary-600"
-                    initial={{ width: 0 }}
-                    whileHover={{ width: "100%" }}
-                    transition={{ duration: 0.3 }}
-                  />
-                </div>
-              </motion.a>
-            </div>
-          </motion.div>
-          <motion.div 
-            className="space-y-3"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.6, duration: 0.5 }}
-          >
-            <h4 className="text-body-1 font-semibold 2xl:text-4xl">Location</h4>
-            <motion.div 
-              className="space-y-2 text-body-2 2xl:text-3xl"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.7, duration: 0.5 }}
+            <button
+              type="submit"
+              {...motion({ scale: 0.9, t: 0.5, d: 0.7, hover: "scale(1.05)", hoverT: ".2s ease" })}
+              className="button send mt-10 border hover:border-accent-400 hover:bg-transparent hover:text-accent-400"
             >
-              <motion.p
-                animate={{ 
-                  opacity: [1, 0.8, 1],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              >
-                Enugu, Nigeria <br></br>
-                {time}
-              </motion.p>
-            </motion.div>
-          </motion.div>
-        </motion.div>
+              <span className="send-label">Send Message</span>
+              <span className="spinner" aria-hidden="true" />
+            </button>
+          </form>
+        </div>
+
+        <div {...motion({ x: 50, t: 0.6, d: 0.3 })} className="col-span-2 grid grid-cols-1 gap-x-4 gap-y-8 text-accent-300 sm:grid-cols-2 sm:gap-y-0 md:grid-cols-1">
+          <div {...motion({ y: 20, t: 0.5, d: 0.4 })} className="space-y-3">
+            <h4 className="text-body-1 font-semibold 2xl:text-4xl">Contact Details</h4>
+            <div className="flex flex-col space-y-3 text-body-2 2xl:text-3xl">
+              <a href={`mailto:${site.email}`} {...spring("translateX(5px) scale(1.05)")} className="relative w-fit">
+                {site.email}
+              </a>
+              <a href={site.whatsapp} target="_blank" rel="noreferrer" {...spring("translateX(5px) scale(1.05)")} className="relative w-fit">
+                <span className="shake-infinite">Click to WhatsApp us</span>
+              </a>
+            </div>
+          </div>
+
+          <div {...motion({ y: 20, t: 0.5, d: 0.5 })} className="space-y-3">
+            <h4 className="text-body-1 font-semibold 2xl:text-4xl">Digital Spaces</h4>
+            <div className="space-y-3 text-body-2 2xl:text-3xl">
+              {site.socials.map(({ name, icon, url }) => (
+                <a key={name} href={url} target="_blank" rel="noreferrer" {...spring("translateX(5px) scale(1.05)")} className="group flex w-fit items-center space-x-2">
+                  <span className="wiggle"><Icon name={icon} color="#666" /></span>
+                  <span>{name}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div {...motion({ y: 20, t: 0.5, d: 0.6 })} className="space-y-3">
+            <h4 className="text-body-1 font-semibold 2xl:text-4xl">Location</h4>
+            <p className="animate-[dim-soft_2s_ease-in-out_infinite] text-body-2 2xl:text-3xl">
+              Enugu, Nigeria <br />
+              <span data-clock="" className="inline-block min-h-[1.5em]"></span>
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );
