@@ -1,79 +1,34 @@
-/**
- * Dynamic Robots.txt Route
- * Generates robots.txt at /robots.txt
- */
-
-function Robots() {
-  // This component will never render
-  return null;
-}
-
-export async function getServerSideProps({ res }) {
-  const robotsTxt = `User-agent: *
+// Serves /robots.txt. Crawler names were checked in each company's own
+// documentation on 29 December 2026.
+const robots = `User-agent: *
 Allow: /
+Disallow: /api/
 
-# Sitemap
-Sitemap: https://opulencedeveloper.com/sitemap.xml
-
-# Allow all search engines
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Slurp
-Allow: /
-
-User-agent: DuckDuckBot
-Allow: /
-
-User-agent: Baiduspider
-Allow: /
-
-User-agent: YandexBot
-Allow: /
-
-# Allow AI crawlers
-User-agent: GPTBot
-Allow: /
-
+# AI search and assistants
+User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
-
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
 User-agent: PerplexityBot
-Allow: /
-
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot
 User-agent: Applebot-Extended
 Allow: /
-
-# Block admin and API routes
 Disallow: /api/
-Disallow: /_next/
-Disallow: /admin/
 
-# Crawl-delay for respectful crawling
-Crawl-delay: 1
+Sitemap: https://opulencedeveloper.com/sitemap.xml
 `;
 
-  res.setHeader('Content-Type', 'text/plain');
-  res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate');
-  res.write(robotsTxt);
-  res.end();
-
-  return {
-    props: {},
-  };
+export async function getServerSideProps({ res }) {
+  res.setHeader("Content-Type", "text/plain; charset=utf-8");
+  res.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate");
+  res.end(robots);
+  return { props: {} };
 }
 
-export default Robots;
-
+export default function Robots() {
+  return null;
+}

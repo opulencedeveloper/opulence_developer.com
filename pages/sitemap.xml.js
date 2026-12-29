@@ -1,27 +1,20 @@
-/**
- * Dynamic Sitemap Route
- * Generates sitemap.xml at /sitemap.xml
- */
-
-import generateSitemap from '@/lib/sitemap';
-
-function Sitemap() {
-  // This component will never render
-  return null;
-}
+// Serves /sitemap.xml. Change lastmod when the homepage content changes.
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://opulencedeveloper.com/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+</urlset>
+`;
 
 export async function getServerSideProps({ res }) {
-  const sitemap = generateSitemap();
-
-  res.setHeader('Content-Type', 'text/xml');
-  res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate');
-  res.write(sitemap);
-  res.end();
-
-  return {
-    props: {},
-  };
+  res.setHeader("Content-Type", "application/xml; charset=utf-8");
+  res.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate");
+  res.end(sitemap);
+  return { props: {} };
 }
 
-export default Sitemap;
-
+export default function Sitemap() {
+  return null;
+}
