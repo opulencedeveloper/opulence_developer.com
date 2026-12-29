@@ -8,6 +8,16 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   env: { SITE_JS_VERSION: siteJs },
+  // Videos in assets/video get a file name that changes with their content, and
+  // the same one-year cache as the pictures.
+  webpack(config, { isServer }) {
+    config.module.rules.push({
+      test: /\.mp4$/,
+      type: "asset/resource",
+      generator: { filename: "static/media/[name].[contenthash:8][ext]", publicPath: "/_next/", emit: !isServer },
+    });
+    return config;
+  },
   async redirects() {
     return [
       { source: "/about", destination: "/#about", permanent: true },

@@ -58,25 +58,101 @@
     }
   });
 
-  /* ---- Founder's picture: one gentle zoom, once all of it can be seen ---- */
+  /* ---- Founder's moving picture: a silent video exactly over the photo ---- */
   const photo = document.querySelector(".photo");
   if (photo) {
     const picture = photo.querySelector("img");
-    const io = new IntersectionObserver(
-      ([e]) => {
-        // Below 1, the picture is taller than the window: most of it is enough.
-        const room = e.rootBounds.height / e.boundingClientRect.height;
-        if (e.intersectionRatio < (room >= 1 ? 0.99 : Math.min(0.7, room * 0.9))) return;
-        io.disconnect();
-        photo.classList.add("zoom");
+    let video;
+    let button;
+    let ready = false; // the video has played and drawn a frame
+    let inView = false;
+    let stopped = false; // by the visitor
+
+    const update = () => {
+      if (!video) return;
+      photo.classList.toggle("moving", ready && !calm.matches);
+      // Refused (low power mode, for example): the photo simply stays.
+      if (inView && !stopped && !document.hidden && !calm.matches) video.play()?.catch(() => {});
+      else video.pause();
+    };
+    const label = () => button.setAttribute("aria-label", `${stopped ? "Play" : "Pause"} the moving picture of our founder`);
+
+    const addVideo = () => {
+      video = document.createElement("video");
+      video.className = picture.className;
+      video.muted = video.defaultMuted = video.playsInline = video.loop = true;
+      video.preload = "auto";
+      video.setAttribute("aria-hidden", "true");
+      button = document.createElement("button");
+      button.type = "button";
+      label();
+      button.addEventListener("click", () => {
+        stopped = !stopped;
+        label();
+        update();
+      });
+
+      const show = () => {
+        ready = true;
+        update();
+      };
+      // "playing" can come just before the first frame is drawn, so wait for it.
+      video.addEventListener(
+        "playing",
+        () => {
+          if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(show);
+          else video.addEventListener("timeupdate", show, { once: true });
+        },
+        { once: true }
+      );
+      video.addEventListener("error", () => {
+        photo.classList.remove("moving");
+        video.remove();
+        button.remove();
+        video = null;
+      });
+
+      video.src = photo.dataset.video;
+      picture.after(video);
+      photo.append(button);
+
+      new IntersectionObserver(
+        ([e]) => {
+          // Below 1, the picture is taller than the window: most of it is enough.
+          const room = e.rootBounds.height / e.boundingClientRect.height;
+          inView = e.intersectionRatio >= (room >= 1 ? 0.99 : Math.min(0.7, room * 0.9));
+          update();
+        },
+        {
+          rootMargin: `-${document.querySelector(".site-header").offsetHeight}px 0px 0px`,
+          threshold: [...Array(20).keys()].map((n) => n / 20).concat(0.99),
+        }
+      ).observe(photo);
+      document.addEventListener("visibilitychange", update);
+    };
+
+    // The video is fetched only near the screen, and only after the photo.
+    const near = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting) || calm.matches || navigator.connection?.saveData) return;
+        near.disconnect();
+        addVideo();
       },
-      {
-        rootMargin: `-${document.querySelector(".site-header").offsetHeight}px 0px 0px`,
-        threshold: [...Array(20).keys()].map((n) => n / 20).concat(0.99),
-      }
+      { rootMargin: "300px 0px" }
     );
-    if (picture.complete) io.observe(photo);
-    else picture.addEventListener("load", () => io.observe(photo), { once: true });
+    const watchPhoto = () => near.observe(photo);
+    if (picture.complete && picture.naturalWidth) watchPhoto();
+    else picture.addEventListener("load", watchPhoto, { once: true });
+    calm.addEventListener("change", update);
+
+    // The photo itself is fetched as soon as the page has loaded, so it does
+    // not wait behind the project pictures when a visitor scrolls down.
+    const fetchPhoto = () => {
+      picture.fetchPriority = "low";
+      picture.loading = "eager";
+    };
+    if (document.readyState === "complete") fetchPhoto();
+    else addEventListener("load", fetchPhoto, { once: true });
   }
 
   /* ---- Scroll sign ---- */

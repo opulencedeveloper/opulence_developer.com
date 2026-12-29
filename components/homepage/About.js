@@ -1,5 +1,6 @@
 import founderSmall from "@/assets/img/founder-480.webp";
 import founderLarge from "@/assets/img/founder-918.webp";
+import founderMoving from "@/assets/video/founder-moving.mp4";
 import Heading from "../UI/Heading";
 import Picture from "../UI/Picture";
 import { motion } from "@/lib/motion";
@@ -16,8 +17,9 @@ export default function About() {
         <div className="mt-10 flex flex-col items-start gap-8 md:flex-row lg:gap-10">
           <div
             data-h=""
+            data-video={founderMoving}
             style={{ "--h": "scale(1.05) rotateY(5deg)", "--ht": "1s var(--soft)" }}
-            className="photo group top-28 w-[90vw] max-w-full overflow-hidden rounded-md md:sticky md:w-1/2"
+            className="photo group relative w-[90vw] max-w-full overflow-hidden rounded-md md:sticky md:top-28 md:w-1/2"
           >
             <Picture
               files={[founderSmall, founderLarge]}
